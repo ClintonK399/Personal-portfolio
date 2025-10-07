@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Signup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+  <div class="bg-white p-8 rounded shadow-md w-full max-w-md">
+    <div class="mb-4 flex justify-around">
+      <button onclick="showForm('login')" class="text-blue-500 font-bold">Login</button>
+      <button onclick="showForm('signup')" class="text-blue-500 font-bold">Signup</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" action="login.php" method="POST" class="space-y-4">
+      <input type="text" name="username" placeholder="Username" class="w-full p-2 border rounded" required />
+      <input type="password" name="password" placeholder="Password" class="w-full p-2 border rounded" required />
+      <button type="submit" class="w-full bg-blue-500 text-white p-2 rounded">Login</button>
+    </form>
+
+    <!-- Signup Form -->
+    <form id="signupForm" action="signup.php" method="POST" class="space-y-4 hidden">
+      <input type="text" name="username" placeholder="Username" class="w-full p-2 border rounded" required />
+      <input type="email" name="email" placeholder="Email" class="w-full p-2 border rounded" required />
+      <input type="password" name="password" placeholder="Password" class="w-full p-2 border rounded" required />
+      <button type="submit" class="w-full bg-green-500 text-white p-2 rounded">Signup</button>
+    </form>
+  </div>
+
+  <script>
+    function showForm(form) {
+      document.getElementById('loginForm').style.display = form === 'login' ? 'block' : 'none';
+      document.getElementById('signupForm').style.display = form === 'signup' ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
